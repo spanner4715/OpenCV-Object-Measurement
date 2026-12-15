@@ -1,29 +1,59 @@
-﻿# OpenCV 幾何形狀辨識與尺寸估算
+# Shape Recognition and Object Measurement with OpenCV
 
-從單張影像找出物件輪廓，用已知寬度的參考物換算長寬（cm）與面積（cm²）。不帶參數時，程式會產生黑底白色方塊與圓形，可直接試跑。
+This C++ application detects shapes in a single image and estimates their width and height in centimeters and area in square centimeters. It uses a reference object of known width to convert pixels to centimeters.
 
-## 建置與執行
+## Build and run
 
-需要 CMake 3.15 以上、C++14 編譯器、具視窗支援的 OpenCV 4 C++ 開發套件。從專案根目錄執行以下命令。
+You need CMake 3.15 or later, a C++14 compiler, and the OpenCV 4 C++ development libraries with GUI support.
+
+Run these commands from the project root.
 
 ~~~sh
 cmake -S . -B build
 cmake --build build --config Release
 ~~~
 
-Windows 使用 Visual Studio 產生器時執行下列命令。請將 OpenCV 的 DLL 目錄加入 PATH。若找不到套件，請在第一條命令加上 -DOpenCV_DIR="包含 OpenCVConfig.cmake 的目錄"。
+If CMake cannot find OpenCV, add `-DOpenCV_DIR="path/to/directory"` to the first command. Use the directory containing `OpenCVConfig.cmake`.
+
+On Windows with the Visual Studio generator, add the directory containing the OpenCV DLLs to `PATH`. Run the first command below to try the built-in demo or the second to analyze your own photo.
 
 ~~~powershell
 .\build\Release\measure.exe
 .\build\Release\measure.exe "photo.jpg"
 ~~~
 
-使用單一組態產生器時執行 ./build/measure。視窗中拖曳滑鼠左鍵可選取區域，按任意鍵結束。終端機的 length 為區域內非零邊緣像素數除以比例尺，不能當作精確周長。
+With a single-configuration generator such as Ninja, run `./build/measure` from the project root.
 
-## 如何拍攝與解讀
+## Try the demo
 
-1. 俯拍同一平面上彼此分離的物件，在左上方放一個邊長 2 cm 的正方形。程式按外接框的 x + 1000 × y 排序，以第一個輪廓面積至少 1000 px² 的物件校正。
-2. 程式依序進行灰階化、高斯模糊、Canny 邊緣偵測與閉運算，再以最小面積旋轉矩形估算尺寸。內建示範的方塊應約為 2 × 2 cm，圓直徑約 4.4 cm。
-3. 多邊形近似後，3 個頂點歸為三角形，4 至 10 個歸為矩形，更多則歸為圓形。這個簡化規則可能誤判其他多邊形。透視、陰影與邊緣厚度也會影響結果。
+With no arguments, the program generates a white square and circle on a black background. The square should measure approximately 2 × 2 cm and the circle about 4.4 cm in diameter.
 
-參考文獻見 [Reference.txt](Reference.txt)。
+Hold the left mouse button and drag to select a region. The terminal reports `length` by dividing the number of nonzero edge pixels in the region by the number of pixels per centimeter. Treat this as a rough estimate of edge length. Edge thickness can make it an unreliable perimeter measurement.
+
+Press any key in the image window to exit.
+
+## Measure objects in a photo
+
+1. Place the objects on the same flat surface and leave space between them.
+2. Put a **2 cm × 2 cm reference square** near the upper-left corner, above the other objects.
+3. Take the photo directly from above to minimize perspective distortion.
+
+The program sorts contours by `x + 1000 * y`, where `x` and `y` are the coordinates of the top-left corner of each bounding box. It uses the first contour with an area of at least 1,000 square pixels for calibration. If another object comes first or the reference square is too small, the scale will be incorrect for every measurement.
+
+## How it works
+
+The program converts the image to grayscale, applies a Gaussian blur, detects edges with Canny, and uses morphological closing to fill small gaps. It fits a minimum-area rotated rectangle around each qualifying contour to estimate the object's dimensions.
+
+It then approximates each contour as a polygon and counts its vertices.
+
+| Vertices | Shape label |
+| --- | --- |
+| 3 | Triangle |
+| 4–10 | Rectangle |
+| 11 or more | Circle |
+
+These rules can misclassify other polygons. For example, a pentagon receives the rectangle label. Shadows, perspective, and edge thickness can also affect the measurements.
+
+## References
+
+See [Reference.txt](Reference.txt) for the bibliography.
