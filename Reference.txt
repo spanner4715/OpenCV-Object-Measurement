@@ -1,0 +1,5 @@
+1. Ren, H., & Li, Z. N. (2014, October). Object detection using edge histogram of oriented gradient. In 2014 IEEE international conference on image processing (ICIP) (pp. 4057-4061). IEEE.
+2. Kanan, C., & Cottrell, G. W. (2012). Color-to-grayscale: does the method matter in image recognition?. PloS one, 7(1), e29740.
+3. Kumar, B. S. (2013). Image denoising based on gaussian/bilateral filter and its method noise thresholding. Signal Image Video Process., 7(6), 1159-1172.
+* Othman, N. A., Salur, M. U., Karakose, M., & Aydin, I. (2018, September). An embedded real-time object detection and measurement of its size. In 2018 International Conference on Artificial Intelligence and Data Processing (IDAP) (pp. 1-4). IEEE.
+4. Jankowski, M. (2006). Erosion, dilation and related operators. Department of Electrical EngineeringUniversity of Southern Maine Portland, Maine, USA.
