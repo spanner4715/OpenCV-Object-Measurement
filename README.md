@@ -2,6 +2,22 @@
 
 This C++ application detects shapes in a single image and estimates their width and height in centimeters and area in square centimeters. It uses a reference object of known width to convert pixels to centimeters.
 
+## Measurement results
+
+These screenshots show earlier tests with a **2.03 cm reference coin**. The current code assumes a **2.00 cm** reference, so running it on the same photos would give slightly different measurements.
+
+### Rectangle on a dark background
+
+The program used the coin above the rectangle to estimate the rectangle's dimensions at **9.37 × 5.65 cm** and its area at **52.89 cm²**.
+
+![A coin and rectangle outlined in blue, with the measured dimensions and area highlighted in the terminal](docs/results/rectangle.jpg)
+
+### Two coins on a light background
+
+The program detected both coins as circles. Using the upper coin for scale, it estimated the lower coin's width at **2.46 cm** and height at **2.52 cm**.
+
+![Two coins labeled circle0 and circle1, with the measurements for both coins highlighted in the terminal](docs/results/coins.jpg)
+
 ## Build and run
 
 You need CMake 3.15 or later, a C++14 compiler, and the OpenCV 4 C++ development libraries with GUI support.
